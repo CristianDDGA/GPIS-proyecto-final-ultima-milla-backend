@@ -1,0 +1,156 @@
+[
+  {
+    "id": "01-login",
+    "pantalla": "Inicio de sesion",
+    "url": "http://localhost:5173/",
+    "lighthouseScore": 96,
+    "lighthouseFailedAudits": [
+      {
+        "id": "aria-allowed-role",
+        "title": "Uses ARIA roles on incompatible elements"
+      },
+      {
+        "id": "color-contrast",
+        "title": "Background and foreground colors do not have a sufficient contrast ratio."
+      }
+    ],
+    "axeViolationsTotal": 1,
+    "axeByImpact": {
+      "critical": 0,
+      "serious": 1,
+      "moderate": 0,
+      "minor": 0
+    },
+    "axeRules": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 1
+      }
+    ],
+    "cumpleCA10": true,
+    "reporteLighthouseHtml": "resultados/lighthouse-01-login.html",
+    "reporteAxeJson": "resultados/axe-01-login.json"
+  },
+  {
+    "id": "02-admin-zonas",
+    "pantalla": "Admin - Zonas",
+    "url": "http://localhost:5173/?tab=zones",
+    "lighthouseScore": 100,
+    "lighthouseFailedAudits": [
+      {
+        "id": "label-content-name-mismatch",
+        "title": "Elements with visible text labels do not have matching accessible names."
+      }
+    ],
+    "axeViolationsTotal": 1,
+    "axeByImpact": {
+      "critical": 0,
+      "serious": 1,
+      "moderate": 0,
+      "minor": 0
+    },
+    "axeRules": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "help": "Elements must have their visible text as part of their accessible name",
+        "nodes": 2
+      }
+    ],
+    "cumpleCA10": true,
+    "reporteLighthouseHtml": "resultados/lighthouse-02-admin-zonas.html",
+    "reporteAxeJson": "resultados/axe-02-admin-zonas.json"
+  },
+  {
+    "id": "03-admin-pedidos",
+    "pantalla": "Admin - Pedidos",
+    "url": "http://localhost:5173/?tab=orders",
+    "lighthouseScore": 100,
+    "lighthouseFailedAudits": [
+      {
+        "id": "label-content-name-mismatch",
+        "title": "Elements with visible text labels do not have matching accessible names."
+      }
+    ],
+    "axeViolationsTotal": 1,
+    "axeByImpact": {
+      "critical": 0,
+      "serious": 1,
+      "moderate": 0,
+      "minor": 0
+    },
+    "axeRules": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "help": "Elements must have their visible text as part of their accessible name",
+        "nodes": 2
+      }
+    ],
+    "cumpleCA10": true,
+    "reporteLighthouseHtml": "resultados/lighthouse-03-admin-pedidos.html",
+    "reporteAxeJson": "resultados/axe-03-admin-pedidos.json"
+  },
+  {
+    "id": "04-cliente-tienda",
+    "pantalla": "Cliente - Tienda",
+    "url": "http://localhost:5173/?tab=store",
+    "lighthouseScore": 100,
+    "lighthouseFailedAudits": [
+      {
+        "id": "label-content-name-mismatch",
+        "title": "Elements with visible text labels do not have matching accessible names."
+      }
+    ],
+    "axeViolationsTotal": 1,
+    "axeByImpact": {
+      "critical": 0,
+      "serious": 1,
+      "moderate": 0,
+      "minor": 0
+    },
+    "axeRules": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "help": "Elements must have their visible text as part of their accessible name",
+        "nodes": 2
+      }
+    ],
+    "cumpleCA10": true,
+    "reporteLighthouseHtml": "resultados/lighthouse-04-cliente-tienda.html",
+    "reporteAxeJson": "resultados/axe-04-cliente-tienda.json"
+  },
+  {
+    "id": "05-cliente-mis-pedidos",
+    "pantalla": "Cliente - Mis pedidos",
+    "url": "http://localhost:5173/?tab=my-orders",
+    "lighthouseScore": 100,
+    "lighthouseFailedAudits": [
+      {
+        "id": "label-content-name-mismatch",
+        "title": "Elements with visible text labels do not have matching accessible names."
+      }
+    ],
+    "axeViolationsTotal": 1,
+    "axeByImpact": {
+      "critical": 0,
+      "serious": 1,
+      "moderate": 0,
+      "minor": 0
+    },
+    "axeRules": [
+      {
+        "id": "label-content-name-mismatch",
+        "impact": "serious",
+        "help": "Elements must have their visible text as part of their accessible name",
+        "nodes": 2
+      }
+    ],
+    "cumpleCA10": true,
+    "reporteLighthouseHtml": "resultados/lighthouse-05-cliente-mis-pedidos.html",
+    "reporteAxeJson": "resultados/axe-05-cliente-mis-pedidos.json"
+  }
+]

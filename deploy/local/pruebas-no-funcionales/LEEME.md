@@ -16,7 +16,7 @@ Todo se ejecuta **en local**, contra el despliegue de Docker de `deploy/local`. 
 | `04-Seguridad-ZAP.md` y `seguridad/` | 4. Reporte de OWASP ZAP (API + Web) con análisis OWASP Top 10 | Estudiante B | ✅ Hecho |
 | `05-Accesibilidad.md` y `accesibilidad/` | 5. Reportes de Lighthouse + axe-core (5 pantallas WCAG 2.1 AA) | Estudiante B | ✅ Hecho |
 | `06-Registro-de-Problemas.md` | 6. Registro de problemas consolidado (`P-01`–`P-11`) | Ambos | ✅ Hecho |
-| `07-Informe-Final.md` | 7. Informe final y recomendación de implantación | Ambos | ⏳ Pendiente de cierre final |
+| `07-Informe-Final.md` | 7. Informe final y recomendación de implantación | Ambos | ✅ Hecho |
 | `GUIA_COMPANERO_ESTUDIANTE_B.md` | Guía completa desde cero para levantar Docker, `.env`, dependencias y ejecutar el PDF | Referencia | ✅ Hecho |
 
 ## Guía rápida para levantar y verificar todo en local
