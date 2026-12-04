@@ -9,7 +9,7 @@ Documento elaborado según la estructura de **Plan de Pruebas** de la norma **IS
 | Fecha | 04-12-2026 |
 | Proyecto | Sistema de pedidos y logística de última milla (Millast) |
 | Asignatura | Gestión de Pruebas e Implantación de Software — Trabajo supletorio |
-| Elaborado por | Estudiante A (Cristian Ango) y Estudiante B |
+| Elaborado por | Estudiante A (Matías / @MatiusJBG) y Estudiante B (Jonathan Fabricio Ojeda Castillo) |
 | Estado | Aprobado para ejecución |
 
 ---
@@ -22,7 +22,7 @@ El sistema permite a los **clientes** comprar en una tienda en línea y seguir s
 
 | Elemento de prueba | Tecnología | Versión / rama |
 |---|---|---|
-| API REST (backend) | Node.js 24.22.2, Express, TypeScript 6.0.3 | `develop` (`d7434e1`) + rama `feat/despliegue-local-docker` |
+| API REST (backend) | Node.js 24.22.2, Express, TypeScript 6.0.3 | `develop` (`d7434e1`) + rama `branch/trabajo-recuperación` |
 | Aplicación web (frontend) | React + Vite, servida por nginx | `develop` (`cf67e19`, PR #33) |
 | Base de datos | PostgreSQL (migraciones 001–020) | Contenedor local |
 
@@ -59,7 +59,7 @@ El sistema permite a los **clientes** comprar en una tienda en línea y seguir s
 ## 2. Comunicación de las pruebas
 
 - Avance y bloqueos se comunican entre los dos estudiantes en el chat del equipo.
-- Los resultados se versionan como archivos en la carpeta `deploy/local/pruebas-no-funcionales/` del repositorio del backend (rama `feat/despliegue-local-docker`).
+- Los resultados se versionan como archivos en la carpeta `deploy/local/pruebas-no-funcionales/` del repositorio del backend (rama `branch/trabajo-recuperación`).
 - Los problemas se registran en el **Registro de problemas** (entregable 6) con severidad, evidencia y mejora.
 - El **Informe final** (entregable 7) consolida y compara cada resultado con su umbral.
 
@@ -166,5 +166,5 @@ Endpoints de la mezcla: `GET /store/products`, `GET /store/categories`, `GET /zo
 
 | Rol | Persona | Responsabilidades |
 |---|---|---|
-| Líder de pruebas / Estudiante A | Cristian Ango | Plan, rendimiento, compatibilidad, informe |
-| Analista de seguridad y accesibilidad / Estudiante B | Compañero | Plan, ZAP, accesibilidad, informe |
+| Líder de pruebas / Estudiante A | Matías (@MatiusJBG) | Plan, rendimiento (JMeter), compatibilidad, registro de problemas, informe |
+| Analista de seguridad y accesibilidad / Estudiante B | Jonathan Fabricio Ojeda Castillo | Plan, seguridad (OWASP ZAP), accesibilidad (Lighthouse/axe), registro de problemas, informe |

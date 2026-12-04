@@ -1,0 +1,14 @@
+{
+  "name": "accesibilidad",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Auditoria de accesibilidad WCAG 2.1 AA (Lighthouse + axe-core) sobre 5 pantallas de la web local de Millast",
+  "scripts": {
+    "accesibilidad": "node accesibilidad.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "lighthouse": "^12.6.0",
+    "playwright": "^1.65.2"
+  }
+}
