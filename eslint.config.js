@@ -5,7 +5,14 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    ignores: ['dist/**', 'node_modules/**', 'coverage/**', '*.log', 'scripts/k6/**']
+    ignores: [
+      'dist/**',
+      'node_modules/**',
+      'coverage/**',
+      '*.log',
+      'scripts/k6/**',
+      '**/resultados/**'
+    ]
   },
   {
     rules: {
@@ -15,6 +22,20 @@ export default tseslint.config(
       ],
       '@typescript-eslint/explicit-function-return-type': 'off',
       '@typescript-eslint/no-explicit-any': 'warn'
+    }
+  },
+  {
+    files: ['deploy/local/pruebas-no-funcionales/**/*.mjs'],
+    languageOptions: {
+      globals: {
+        console: 'readonly',
+        document: 'readonly',
+        fetch: 'readonly',
+        localStorage: 'readonly',
+        process: 'readonly',
+        URL: 'readonly',
+        window: 'readonly'
+      }
     }
   }
 );
