@@ -1,0 +1,15 @@
+# Entregable 6 — Registro de problemas
+
+Severidad: **Crítica** (bloquea la implantación), **Alta** (afecta a muchos usuarios o a la seguridad), **Media** (degradación con solución temporal), **Baja** (estética o de proceso).
+
+Las filas P-01 a P-05 salen de las pruebas del Estudiante A (rendimiento y compatibilidad). El Estudiante B agrega desde **P-06** los hallazgos de OWASP ZAP y de accesibilidad.
+
+| ID | Problema | Severidad | Evidencia | Mejora propuesta | Estado |
+|---|---|---|---|---|---|
+| P-01 | Con más de ~100 usuarios simultáneos sin pausa, el p95 sube a 3.346 ms (umbral 2.000 ms) y aparecen **58 respuestas `503 PERSISTENCE_UNAVAILABLE`** en `POST /orders` y 34 esperas de más de 15 s | **Alta** | `rendimiento/resultados/estres/index.html`; tabla de tramos en `02-Rendimiento-JMeter.md` (la media pasa de 157 ms con 50 usuarios a 2.508 ms con 200) | Ajustar `DB_POOL_MAX` según los núcleos de la base. Escalar la API en horizontal (más de una instancia; requiere mover el bloqueo por cuenta a PostgreSQL). Agregar caché corta (30–60 s) a lecturas que casi no cambian (`/store/categories`, `/zones`). Responder `429` con `Retry-After` (cola) en vez de dejar que las peticiones esperen 15 s | Abierto |
+| P-02 | El listado de pedidos se vuelve **unas 49 veces más lento** con 2.000 pedidos más en una fecha (media de 9 ms a 441 ms; p95 de 762 ms) | **Media** | `rendimiento/resultados/volumen/index.html` | Revisar el plan de la consulta (`EXPLAIN ANALYZE`) y agregar un índice compuesto `orders(delivery_date, created_at)`. Usar paginación por cursor en lugar de `OFFSET`. Limitar `pageSize` a 50 | Abierto (cumple el umbral, pero con poco margen) |
+| P-03 | En local, el botón "Continuar con Google" falla en **todos** los navegadores: `The given origin is not allowed for the given client ID` y un `403` | **Media** | `compatibilidad/evidencias/*_01-login.png`; `compatibilidad/resultados-compatibilidad.md` | Agregar `http://localhost:5173` a los orígenes autorizados del Client ID en Google Cloud, o usar un Client ID aparte para desarrollo. Ocultar el botón si Google no responde | Abierto (en producción sí funciona) |
+| P-04 | En móvil (390 px), la barra de pestañas del administrador se corta a la derecha ("Despacho" a medias) sin indicar que hay más opciones | **Baja** | `compatibilidad/evidencias/chrome_movil_03-admin-pedidos.png` | Agregar un degradado o flecha al final de la barra, o usar un menú inferior o "hamburguesa" en pantallas menores de 480 px | Abierto |
+| P-05 | El umbral CA-03 (≥ 20 pet/s) no se podía alcanzar con la carga diseñada (25 usuarios con ~1 s de pausa dan como máximo ~20 pet/s) | **Baja** (de proceso) | `02-Rendimiento-JMeter.md`, nota CA-03 | Derivar el umbral de rendimiento de la carga modelada (usuarios ÷ tiempo por iteración) o medir la capacidad en el escenario de estrés. Aplicarlo en la próxima versión del plan | Lección aprendida |
+| P-06 | *(Estudiante B — hallazgos de OWASP ZAP)* | | `04-Seguridad-ZAP/...` | | |
+| P-0x | *(Estudiante B — hallazgos de accesibilidad)* | | `05-Accesibilidad/...` | | |

@@ -1,0 +1,12 @@
+{
+  "name": "compatibilidad",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Matriz de compatibilidad (Chrome, Edge, Firefox, WebKit) de la web local",
+  "scripts": {
+    "compatibilidad": "node compatibilidad.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}
