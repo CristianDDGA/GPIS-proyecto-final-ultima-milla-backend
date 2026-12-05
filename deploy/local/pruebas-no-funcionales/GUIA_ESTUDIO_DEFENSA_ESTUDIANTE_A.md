@@ -1,97 +1,140 @@
-# Guía de Estudio y Defensa — Estudiante A (Matías / `@MatiusJBG`)
+# Guía y Guión de Defensa en Tiempo Real — Estudiante A (Matías Morales)
 
-**Trabajo supletorio:** Gestión de Pruebas e Implantación de Software  
-**Aplicación:** Sistema de pedidos y logística de última milla **Millast**  
+**Aplicación evaluada:** Sistema de pedidos y logística de última milla **Millast**  
 **Rama del repositorio (backend):** `branch/trabajo-recuperación` (frontend en `develop`)  
-**Rol:** Estudiante A — Plan de pruebas (compartido), **Rendimiento con Apache JMeter**, **Compatibilidad**, Registro de problemas (`P-01`–`P-05`) e Informe final (compartido).
+**Alcance que defiendes:** Entorno local Docker, Plan de Pruebas No Funcionales (riesgos y umbrales), **Rendimiento (Apache JMeter)**, **Compatibilidad (Playwright / navegadores reales)** y problemas `P-01`–`P-05`.
+
+> **Regla obligatoria de la defensa:** Esta defensa **NO se basa en leer los PDFs entregados**. Todo se demuestra **en tiempo real** sobre el sistema ejecutándose localmente en Docker (`localhost:3000` API, `localhost:5173` Web y PostgreSQL), el código fuente de los scripts y las herramientas en vivo (terminal, JMeter, Playwright y Chrome DevTools).
 
 ---
 
-## 1. Mapa de cumplimiento frente al PDF (qué archivo demuestra cada requisito)
+## 1. Preparación previa (2 minutos antes de empezar)
 
-| Requisito del PDF | Mínimo exigido | Archivo principal y secciones clave | Evidencia cruda verificable | Estado |
-|---|---|---|---|---|
-| **Plan de pruebas no funcionales (ISO/IEC/IEEE 29119-3)** | 1 plan, ≥ 5 riesgos, métricas y umbrales | `01-Plan-de-Pruebas-No-Funcionales.md` → **§1 Contexto**, **§3 Registro de riesgos** (8 riesgos `R1`–`R8`), **§4.3 Escenarios y cargas**, **§4.4 Matriz**, **§4.5 Umbrales (`CA-01`–`CA-10`)** | Todo el documento versionado en Git | ✅ Cumple |
-| **Rendimiento con JMeter (carga, estrés y volumen)** | 3 escenarios + cargas aplicadas + `.jmx` y resultados | `02-Rendimiento-JMeter.md` → **Archivos**, **Cargas aplicadas**, **Resultados ESC-01/02/03**, **Comparación con umbrales (`CA-01`–`CA-07`)** | `rendimiento/carga.jmx`, `estres.jmx`, `volumen.jmx`, `generar-jmx.mjs`, `Ejecutar-Rendimiento.ps1`, `resultados/*.jtl` y `resultados/{carga,estres,volumen}/index.html` | ✅ Cumple |
-| **Compatibilidad en navegadores y tamaños** | ≥ 3 navegadores, ≥ 2 tamaños + evidencias | `03-Compatibilidad.md` → **Matriz probada**, **Qué se verifica**, **Resultados**, **Las 8 fallas tienen una sola causa**, **Comparación con umbral (`CA-08`)** | `compatibilidad/compatibilidad.mjs`, `resultados-compatibilidad.md` / `.json` y **48 capturas** en `compatibilidad/evidencias/` | ✅ Cumple |
-| **Registro de problemas (tu parte)** | Severidad, evidencia y mejora propuesta | `06-Registro-de-Problemas.md` → filas **`P-01` a `P-05`** | Enlaces directos a `estres/index.html`, `volumen/index.html` y `evidencias/*.png` | ✅ Cumple |
-| **Solo entorno local** | Nunca contra terceros/producción | `01-Plan...` §1.3 y `02-Rendimiento-JMeter.md` encabezado | Todas las pruebas apuntan a `http://localhost:3000` y `http://localhost:5173` (Docker `deploy/local`) | ✅ Cumple |
-
----
-
-## 2. Qué debes dominar del Plan de Pruebas (`01-Plan-de-Pruebas-No-Funcionales.md`)
-
-- **Norma base:** **ISO/IEC/IEEE 29119-3:2021** (secciones: Contexto, Alcance basado en ISO/IEC 25010, Supuestos/Restricciones, Comunicación, Riesgos, Estrategia, Entorno, Cronograma y Roles).
-- **Riesgos clave que debes explicar (8 en total, mínimo eran 5):**
-  - `R1` (Exp. 6): lentitud/errores ante picos concurrentes (p. ej. campaña San Valentín) → cubierto por `ESC-01` y `ESC-02`.
-  - `R2` (Exp. 6): degradación del listado de pedidos con miles de filas → cubierto por `ESC-03` (2.000 pedidos).
-  - `R3` (Exp. 4): fallos visuales/JS o desbordamiento en navegadores y móvil → cubierto por matriz de compatibilidad.
-  - `R6` (Exp. 6): sesgo del hardware local (una sola PC corre DB + API + JMeter) → se mitiga ejecutando pruebas aisladas y midiendo degradación relativa.
-  - `R8` (Exp. 3): el rate-limit de login (`20 intentos/min por IP`) bloquearía a JMeter → mitigado con un **`setUp Thread Group`** que inicia sesión **una sola vez** y comparte el JWT.
+1. Verifica que Docker Desktop esté abierto y el stack local corriendo:
+   ```powershell
+   docker ps
+   Invoke-RestMethod http://localhost:3000/health
+   ```
+   Si no está encendido, levántalo desde `deploy\local`:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\Iniciar-Millast.ps1
+   ```
+2. Deja abiertas **3 ventanas** listas para alternar rápido:
+   - **Terminal PowerShell** ubicada en `deploy\local\pruebas-no-funcionales`.
+   - **Navegador (Chrome)** con `http://localhost:5173` abierto (sin iniciar sesión todavía, con DevTools listo para abrir con `F12`).
+   - **VS Code** con estas 3 pestañas abiertas:
+     - `deploy/local/compose.yaml`
+     - `deploy/local/pruebas-no-funcionales/rendimiento/generar-jmx.mjs`
+     - `deploy/local/pruebas-no-funcionales/compatibilidad/compatibilidad.mjs`
 
 ---
 
-## 3. Repaso técnico: Rendimiento con Apache JMeter (`02-Rendimiento-JMeter.md`)
+## 2. Guión literal para la defensa en tiempo real (~7 minutos)
 
-### Diseño reproducible (`rendimiento/generar-jmx.mjs` y `Ejecutar-Rendimiento.ps1`)
-- **Perfil de tráfico realista (80 % lectura / 20 % escritura):**
-  - 30 % `GET /store/products` · 15 % `GET /store/categories` · 15 % `GET /zones` · 20 % `GET /orders` · 20 % `POST /orders` (cada alta envía un UUID único en `Idempotency-Key` y aserción de HTTP `200`/`201`).
-- **Seguridad en pruebas:** las credenciales se inyectan con `-JADMIN_EMAIL` / `-JADMIN_PASSWORD` desde `deploy/local/.env` y nunca quedan guardadas en los `.jmx` ni en los `.jtl`.
+### Bloque 1 — Sistema real corriendo en Docker (`0:00 – 1:00`)
+`[ACCIÓN EN PANTALLA: En PowerShell ejecuta docker ps y Invoke-RestMethod http://localhost:3000/health]`
 
-### Cargas aplicadas y resultados clave (memoriza estas cifras)
+```powershell
+docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+Invoke-RestMethod http://localhost:3000/health
+```
 
-| Escenario | Carga aplicada | Peticiones | Error % | Media | **p95** | Umbral | Cumple |
-|---|---|---:|---:|---:|---:|---|:---:|
-| **ESC-01 Carga** | 25 usuarios, subida 30 s, 3 min, pausa 0,5–1,5 s | 3.275 | **0,00 %** | 8 ms | **22 ms** | `CA-01` ≤ 500 ms · `CA-02` < 1 % · `CA-03` ≥ 20 pet/s (dio 18,1 pet/s) | ✅ `CA-01/02` · ❌ `CA-03` *(defecto de diseño `P-05`)* |
-| **ESC-02 Estrés** | Escalones `+50` cada 60 s hasta **200 usuarios**, 4 min, sin pausa | 29.886 | **0,31 %** (92 err) | 980 ms | **3.346 ms** | `CA-04` < 5 % + `/health` 200 · `CA-05` ≤ 2.000 ms | ✅ `CA-04` · ❌ `CA-05` (`P-01`) |
-| **ESC-03 Volumen** | Fase 1: 10 usuarios crean **2.000 pedidos** (353 ped/s). Fase 2: 20 usuarios listan páginas de 100 y 20 (2 min) | 4.264 | **0,00 %** | 210 ms (`GET /orders` = 441 ms) | **764 ms** (listado pág. 100) | `CA-06` < 1 % · `CA-07` ≤ 1.000 ms | ✅ `CA-06/07` *(margen bajo `P-02`)* |
+> “Buenas tardes Ingeniero, soy Matías Morales. Para demostrar todo en tiempo real sobre el sistema y cumpliendo estrictamente la restricción de no ejecutar pruebas contra producción ni sitios de terceros, aquí tenemos el entorno **Millast** levantado localmente con Docker: base de datos PostgreSQL 18.6 con las 20 migraciones, la API REST respondiendo `status: ok` en `http://localhost:3000/health` y la aplicación web React en `http://localhost:5173`.”
 
-### Conclusiones fuertes para defender
-1. **Punto de degradación identificado:** con 50 usuarios el sistema alcanzó **~257 peticiones/s** y media de 157 ms; la degradación comienza alrededor de **100 usuarios concurrentes sin pausa** (`706–1.002 ms`), y los errores aparecen desde 150 usuarios.
-2. **Degradación controlada (no se cae):** los 92 errores (0,31 %) en estrés fueron 58 respuestas `503 PERSISTENCE_UNAVAILABLE` (saturación del pool de PostgreSQL en `POST /orders`) y 34 `SocketTimeoutException` (> 15 s). Al terminar, `/health` respondió `200` inmediatamente.
-3. **Impacto del volumen (`P-02`):** escribir 2.000 pedidos fue rapidísimo (media 6 ms, 353/s), pero leer el listado pasó de **9 ms** (en carga) a **441 ms** (**~49× más lento**). Solución: índice compuesto `orders(delivery_date, created_at)`, paginación por cursor en vez de `OFFSET` y tope `pageSize <= 50`.
-4. **Explicación honesta de `CA-03` (`P-05`):** no faltó capacidad del servidor (en estrés hizo ~257 pet/s); fue un defecto de diseño del umbral porque 25 usuarios con ~1 s de pausa teóricamente promedian ~18–20 pet/s.
+`[ACCIÓN EN PANTALLA: Cambia a VS Code y muestra brevemente deploy/local/compose.yaml]`
+
+> “Desde el **Plan de Pruebas No Funcionales (ISO/IEC/IEEE 29119-3)** definimos este despliegue local como entorno de pruebas, identificamos **8 riesgos** (`R1` a `R8`) —incluyendo la saturación bajo picos concurrentes (`R1`), el crecimiento del listado de pedidos (`R2`), desbordamientos en navegadores (`R3`) y el límite de 20 inicios de sesión por minuto por IP (`R8`)— y establecimos **10 criterios de aceptación medibles** (`CA-01` a `CA-10`).”
 
 ---
 
-## 4. Repaso técnico: Compatibilidad (`03-Compatibilidad.md`)
+### Bloque 2 — Rendimiento en tiempo real con Apache JMeter (`1:00 – 3:50`)
+`[ACCIÓN EN PANTALLA: Abre en VS Code deploy/local/pruebas-no-funcionales/rendimiento/generar-jmx.mjs]`
 
-- **Matriz ejecutada (supera el mínimo del PDF de 3 navegadores × 2 tamaños):**
-  - **4 navegadores reales (3 motores):** Google Chrome 158 (Blink), Microsoft Edge 158 (Blink), Mozilla Firefox 159 (Gecko) y WebKit 27.2 (motor Safari, extra).
-  - **2 tamaños:** Escritorio `1366×768` y Móvil `390×844`.
-  - **6 pantallas:** `01-login`, `02-admin-zonas`, `03-admin-pedidos`, `04-admin-tienda`, `05-cliente-tienda`, `06-cliente-mis-pedidos`.
-  - **Total:** `4 × 2 × 6 = 48` combinaciones automatizadas en `compatibilidad/compatibilidad.mjs` con 48 capturas en `compatibilidad/evidencias/`.
-- **Qué verifica el script en cada combinación:** sin pantalla en blanco (`textLength >= 20`), 0 errores JS/consola, sin desbordamiento horizontal (`scrollWidth <= innerWidth + 1`) y tiempo de carga hasta `networkidle`.
-- **Resultados (`CA-08`):**
-  - **40 / 48 (83 %) OK** global; **40 / 40 (100 %) OK** en todas las pantallas internas.
-  - **0 pantallas en blanco y 0 desbordamientos horizontales** en las 48 pruebas.
-  - **Las 8 fallas (`P-03`) tienen una sola causa:** en `01-login`, Google Identity Services devuelve `403` (`The given origin is not allowed for the given client ID`) porque el Client ID de OAuth solo autoriza producción (Render), no `http://localhost:5173`. El formulario con correo y contraseña funciona en los 4 navegadores.
-  - **Hallazgo visual manual (`P-04`):** en móvil (`390 px`), la barra de pestañas del administrador se recorta a la derecha sin indicador visual de scroll horizontal (ver `chrome_movil_03-admin-pedidos.png`).
+- **Señala líneas `126–151` (`setUp Thread Group`):**
+  > “Para las pruebas de rendimiento con **Apache JMeter 5.6.3**, diseñamos los tres planes de forma reproducible en `generar-jmx.mjs`. Primero, en este `setUp Thread Group` la herramienta inicia sesión **una sola vez** y comparte el token JWT entre todos los usuarios virtuales; así mitigamos el riesgo `R8` sin desactivar el límite de intentos de login de la API.”
+- **Señala líneas `70–86` y `186–218` (mezcla 80/20 y los 3 escenarios):**
+  > “La mezcla realista combina **80 % lecturas** (`GET /store/products`, `/store/categories`, `/zones`, `/orders`) y **20 % escrituras** (`POST /orders` enviando un `Idempotency-Key` UUID único por petición y aserción HTTP `200`/`201`). Con esto generamos las tres cargas aplicadas:
+  > - **Carga (`carga.jmx`):** 25 usuarios concurrentes durante 3 minutos con pausa de 0,5 a 1,5 segundos.
+  > - **Estrés (`estres.jmx`):** escalones de +50 usuarios cada 60 segundos hasta 200 usuarios sin pausa durante 4 minutos.
+  > - **Volumen (`volumen.jmx`):** fase 1 donde 10 usuarios crean 2.000 pedidos nuevos y fase 2 donde 20 usuarios consultan el listado paginado de 100 registros.”
+
+`[ACCIÓN EN PANTALLA: En PowerShell ejecuta esta prueba real en vivo contra la API local y consulta los resultados reales de los .jtl]`
+
+```powershell
+# 1) Verificación en vivo de latencia real de la API (login + lecturas + creación de pedido)
+$envMap = @{}; Get-Content ..\..\.env | Where-Object { $_ -match '^([A-Z_]+)=(.*)$' } | ForEach-Object { $envMap[$Matches[1]] = $Matches[2].Trim() }
+$login = Invoke-RestMethod -Method Post http://localhost:3000/auth/login -ContentType 'application/json' -Body (@{ email=$envMap['ADMIN_EMAIL']; password=$envMap['ADMIN_PASSWORD'] } | ConvertTo-Json)
+$hdr = @{ Authorization = "Bearer $($login.token)" }
+Measure-Command { Invoke-RestMethod http://localhost:3000/store/products -Headers $hdr | Out-Null } | Select-Object TotalMilliseconds
+Measure-Command { Invoke-RestMethod "http://localhost:3000/orders?pageSize=100" -Headers $hdr | Out-Null } | Select-Object TotalMilliseconds
+
+# 2) Métricas reales calculadas en vivo desde los archivos .jtl generados por JMeter
+python -c "import csv, numpy as np; [print(n, 'n=', len(r), 'err%=', round(100*sum(not x for _,x in r)/len(r),2), 'media=', round(np.mean([e for e,_ in r])), 'p95=', round(np.percentile([e for e,_ in r],95))) for n,f in [('CARGA','rendimiento/resultados/carga.jtl'),('ESTRES','rendimiento/resultados/estres.jtl'),('VOLUMEN','rendimiento/resultados/volumen.jtl')] for r in [[(int(row['elapsed']), row['success']=='true') for row in csv.DictReader(open(f,encoding='utf-8')) if '(setUp)' not in row['label']]]]"
+```
+
+*(Si el docente pide correr JMeter en vivo en ese momento, lanza un escalón corto real desde `rendimiento\` con `.\Ejecutar-Rendimiento.ps1` o `jmeter -n -t carga.jmx ...`.)*
+
+> “Aquí vemos en tiempo real cómo responde la API local ahora mismo y las métricas exactas procesadas directamente desde los logs `.jtl` de JMeter:
+> - En **Carga** (3.275 peticiones): **0 % de error** y **`p95 = 22 ms`**, muy por debajo del umbral de `500 ms` (`CA-01` y `CA-02` cumplidos). El rendimiento fue `18,1 pet/s` porque la pausa diseñada de 1 segundo limita matemáticamente el ritmo (`P-05`, defecto de diseño del umbral, no falta de capacidad).
+> - En **Estrés** (29.886 peticiones): alcanzamos un pico de **~257 pet/s** con 50 usuarios; a partir de **~100 usuarios sin pausa** aparece la degradación y a 200 usuarios el `p95` sube a **3.346 ms** (`CA-05` incumplido, `P-01`), con **0,31 % de error** (58 errores `503` por saturación del pool de PostgreSQL en `POST /orders` y 34 timeouts). Aun así la API **nunca cayó** y `/health` respondió `200` (`CA-04` cumplido).
+> - En **Volumen**: se crearon los **2.000 pedidos** a **353 pedidos/s** con **0 % de error** (`CA-06`). Sin embargo, con miles de registros cargados el listado `GET /orders` pasó de `9 ms` a `441 ms` de media (~49× más lento), cerrando con `p95 = 764 ms`: cumple `CA-07` (`≤ 1.000 ms`), pero con poco margen (`P-02`).”
 
 ---
 
-## 5. Registro de problemas que te corresponden (`06-Registro-de-Problemas.md`)
+### Bloque 3 — Compatibilidad en tiempo real en navegadores y móvil (`3:50 – 6:05`)
+`[ACCIÓN EN PANTALLA: Abre Chrome en http://localhost:5173 y presiona F12 → pestaña Consola]`
 
-| ID | Resumen | Severidad | Mejora propuesta |
-|---|---|---|---|
-| **P-01** | Estrés > 100 usuarios: `p95 = 3.346 ms`, 58×`503` en `POST /orders` | Alta | Ajustar `DB_POOL_MAX`, caché corta (30–60 s) en `/zones` y `/store/categories`, escalado horizontal y `429 Retry-After` |
-| **P-02** | Volumen: `GET /orders` se vuelve ~49× más lento (`9 ms → 441 ms`) | Media | Índice compuesto `orders(delivery_date, created_at)`, paginación por cursor, límite `pageSize = 50` |
-| **P-03** | Botón de Google devuelve `403` en `localhost` en todos los navegadores | Media | Autorizar `http://localhost:5173` o usar Client ID de desarrollo / ocultar botón si falla |
-| **P-04** | Barra de pestañas admin en móvil (`390 px`) sin señal visual de scroll | Baja | Degradado/flecha lateral o menú hamburguesa < 480 px |
-| **P-05** | Umbral `CA-03` (≥ 20 pet/s) mal calibrado para 25 usuarios con pausa de 1 s | Baja (proceso) | Calcular el umbral desde el modelo `usuarios / tiempo_iteración` |
+> “Ahora demostramos **compatibilidad en tiempo real** directamente en el sistema vivo. Primero, aquí en la pantalla de **Inicio de sesión** abro la Consola de DevTools y se reproduce en vivo el único fallo que registraron los 4 navegadores: el error `403` y `[GSI_LOGGER]: The given origin is not allowed for the given client ID` (`P-03`). Esto ocurre únicamente porque el Client ID de Google OAuth solo autoriza el dominio de producción y no `localhost:5173`. Como voy a comprobar ahora mismo, el inicio de sesión con correo y contraseña funciona perfectamente.”
+
+`[ACCIÓN EN PANTALLA: Inicia sesión en vivo como administrador en http://localhost:5173 → entra a Pedidos → muestra los miles de pedidos reales de la prueba de volumen → presiona Ctrl+Shift+M en DevTools y selecciona tamaño 390×844]`
+
+> “Ya dentro del panel de administrador —donde además se ven los pedidos reales generados en PostgreSQL— activo el modo móvil **`390×844`** y verifico en vivo en la consola que no existe desbordamiento horizontal ejecutando `document.documentElement.scrollWidth <= window.innerWidth`.”
+
+`[ACCIÓN EN PANTALLA: Ejecuta en la Consola de Chrome DevTools:]`
+```javascript
+document.documentElement.scrollWidth <= window.innerWidth
+```
+
+> “Devuelve `true`, confirmando **cero desbordamiento horizontal** y **cero errores de consola** en las vistas internas. Al mismo tiempo, aquí en la parte superior derecha del menú móvil se observa en vivo nuestro hallazgo visual **`P-04`**: la barra de pestañas (*Zonas, Pedidos, Rutas, Despacho...*) se recorta al borde derecho sin flecha ni degradado que indique que se puede deslizar.”
+
+`[ACCIÓN EN PANTALLA: Muestra en VS Code deploy/local/pruebas-no-funcionales/compatibilidad/compatibilidad.mjs líneas 33–52 y 78–93; opcionalmente ejecuta node compatibilidad.mjs si el docente quiere ver los 4 navegadores abriéndose en vivo]`
+
+> “Para automatizar esto en los **4 navegadores reales** —Chrome, Edge, Firefox y WebKit (motor Safari)— en **2 tamaños** (`1366×768` y `390×844`) sobre **6 pantallas** (`48 combinaciones`), usamos `compatibilidad.mjs` con Playwright. El resultado fue **40/48 OK (83 %)** global y **40/40 (100 %)** en todas las pantallas internas, con 0 pantallas en blanco y 0 desbordamientos.”
 
 ---
 
-## 6. Checklist rápido para tu parte del video y preguntas probables de defensa
+### Bloque 4 — Problemas detectados (`P-01`–`P-05`) y pase a Jonathan (`6:05 – 7:00`)
 
-### Qué mostrar en pantalla (aprox. 7–8 min de los 15 min totales)
-1. Abrir `01-Plan-de-Pruebas-No-Funcionales.md`: explicar brevemente ISO 29119-3, los 8 riesgos y la tabla `CA-01`–`CA-10`.
-2. Mostrar `rendimiento/generar-jmx.mjs` o `carga.jmx` y abrir los 3 reportes HTML en el navegador (`rendimiento/resultados/{carga,estres,volumen}/index.html`) destacando gráficas de latencia, percentiles y errores.
-3. Mostrar `03-Compatibilidad.md` y 2–3 capturas de `compatibilidad/evidencias/` (escritorio vs. móvil, p. ej. Chrome/Firefox/WebKit y el recorte de `P-04`).
-4. Explicar `P-01` a `P-05` en `06-Registro-de-Problemas.md`.
+> “En síntesis, los 5 hallazgos de rendimiento y compatibilidad con su mejora concreta son:
+> 1. **`P-01` (Alta):** saturación de PostgreSQL sobre ~100 usuarios en estrés (`p95 = 3.346 ms`); mejora: ajustar `DB_POOL_MAX`, añadir caché corta de 30–60 s en `/zones` y `/store/categories`, y devolver `429 Retry-After`.
+> 2. **`P-02` (Media):** `GET /orders` ~49× más lento con volumen; mejora: índice compuesto `orders(delivery_date, created_at)`, paginación por cursor y límite `pageSize ≤ 50`.
+> 3. **`P-03` (Media):** origen `localhost` no autorizado en Google OAuth en login; mejora: autorizar origen local o usar Client ID de desarrollo.
+> 4. **`P-04` (Baja):** pestañas móviles de administrador sin indicador visual de scroll; mejora: degradado/flecha lateral o menú compacto en `< 480 px`.
+> 5. **`P-05` (Baja):** calibrar el umbral `CA-03` al ritmo teórico de la carga modelada.
+>
+> Con esto demostramos en vivo que el sistema soporta holgadamente la carga normal, el volumen de datos y los 4 navegadores en operación interna. Doy paso a Jonathan para demostrar en tiempo real **seguridad con OWASP ZAP**, **accesibilidad WCAG** y la **recomendación final de implantación**.”
 
-### Preguntas típicas del docente y respuesta directa
-- **¿Por qué usaron `setUp Thread Group` en JMeter?** Para iniciar sesión una vez y compartir el JWT, evitando disparar el bloqueo anti-fuerza bruta de 20 logins/min (`R8`) y midiendo realmente el negocio (`/orders`, `/zones`, `/store/*`).
-- **¿Por qué no probaron en Render?** El PDF prohíbe ejecutar pruebas de rendimiento/seguridad contra sitios de terceros; además, el despliegue local en Docker usa exactamente el mismo código y las 20 migraciones.
-- **¿El sistema falló en `CA-03` por falta de rendimiento?** No: el servidor dio ~257 pet/s en estrés. `CA-03` fue un error de diseño del umbral (25 hilos con pausa media de 1 s no pueden superar ~20 pet/s); se documentó honestamente como `P-05`.
-- **¿Cuál es el cuello de botella real del backend?** PostgreSQL en operaciones de escritura concurrente (`POST /orders` bajo 150–200 usuarios sin pausa) y la consulta paginada de `GET /orders` cuando la tabla crece (`P-01` y `P-02`).
+---
+
+## 3. Comandos rápidos si el docente pide ejecutar algo extra en vivo
+
+| Si el docente pide... | Comando exacto en PowerShell |
+|---|---|
+| Ver los contenedores y salud de la API | `docker ps; Invoke-RestMethod http://localhost:3000/health` |
+| Regenerar los 3 archivos `.jmx` en vivo | `cd deploy\local\pruebas-no-funcionales\rendimiento; node generar-jmx.mjs` |
+| Ejecutar los 3 escenarios JMeter en vivo | `cd deploy\local\pruebas-no-funcionales\rendimiento; .\Ejecutar-Rendimiento.ps1 -JMeter C:\ruta\apache-jmeter-5.6.3` |
+| Ejecutar Playwright en los 4 navegadores en vivo | `cd deploy\local\pruebas-no-funcionales\compatibilidad; node compatibilidad.mjs` |
+| Contar pedidos reales en PostgreSQL | `docker exec millast_local-db-1 psql -U millast -d millast -c "SELECT count(*) FROM orders;"` |
+
+---
+
+## 4. Preguntas frecuentes de defensa y respuesta en vivo
+
+- **¿Por qué usaron `setUp Thread Group` en JMeter?**  
+  Muestra `generar-jmx.mjs` líneas `126–151`: la API bloquea más de 20 logins/min por IP (`R8`). Al iniciar sesión una vez y compartir el JWT, probamos el rendimiento real de `/orders`, `/zones` y `/store/*` sin desactivar la protección contra fuerza bruta.
+- **¿Por qué `CA-03` dio 18,1 pet/s si el servidor aguanta más?**  
+  Porque `ESC-01` tiene 25 hilos con pausa aleatoria de 0,5–1,5 s (~1 s promedio), cuyo límite matemático es ~20 pet/s. En `ESC-02` (sin pausa) la misma API llegó a **~257 pet/s** con 50 usuarios (`P-05`).
+- **¿Dónde está el cuello de botella real del backend?**  
+  En PostgreSQL bajo escrituras concurrentes masivas (`POST /orders` sobre 150–200 usuarios sin pausa, generando los 58 `503 PERSISTENCE_UNAVAILABLE`) y en el escaneo/offset de `GET /orders` al crecer el volumen (`P-01`, `P-02`).
+- **¿Por qué falló `Inicio de sesión` en los 4 navegadores?**  
+  Abre DevTools en `http://localhost:5173` y señala el `403` de Google GSI: es restricción de origen del Client ID de producción en `localhost`, no un defecto de compatibilidad del navegador (`P-03`). Las 40/40 pruebas de vistas internas pasaron al **100 %**.
