@@ -19,7 +19,7 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 
 | Level | Reason | Site | Description | Statistic |
 | --- | --- | --- | --- | --- |
-| Low | Warning |  | ZAP warnings logged - see the zap.log file for details | 2    |
+| Low | Warning |  | ZAP warnings logged - see the zap.log file for details | 3    |
 | Info | Informational | http://host.docker.internal:5173 | Percentage of responses with status code 2xx | 100 % |
 | Info | Informational | http://host.docker.internal:5173 | Percentage of endpoints with content type application/javascript | 40 % |
 | Info | Informational | http://host.docker.internal:5173 | Percentage of endpoints with content type text/css | 20 % |
@@ -42,7 +42,7 @@ ZAP by [Checkmarx](https://checkmarx.com/).
 | Sub Resource Integrity Attribute Missing | Medium | 3 |
 | Cross-Origin-Embedder-Policy Header Missing or Invalid | Low | 3 |
 | Cross-Origin-Opener-Policy Header Missing or Invalid | Low | 3 |
-| Cross-Origin-Resource-Policy Header Missing or Invalid | Low | 3 |
+| Cross-Origin-Resource-Policy Header Missing or Invalid | Low | 4 |
 | Permissions Policy Header Not Set | Low | 5 |
 | Server Leaks Version Information via "Server" HTTP Response Header Field | Low | Systemic |
 | Modern Web Application | Informational | 3 |
@@ -351,6 +351,13 @@ Cross-Origin-Resource-Policy header is an opt-in header designed to counter side
   * Attack: ``
   * Evidence: ``
   * Other Info: ``
+* URL: http://host.docker.internal:5173/assets/index-4Nz0rzDB.css
+  * Node Name: `http://host.docker.internal:5173/assets/index-4Nz0rzDB.css`
+  * Method: `GET`
+  * Parameter: `Cross-Origin-Resource-Policy`
+  * Attack: ``
+  * Evidence: ``
+  * Other Info: ``
 * URL: http://host.docker.internal:5173/robots.txt
   * Node Name: `http://host.docker.internal:5173/robots.txt`
   * Method: `GET`
@@ -367,7 +374,7 @@ Cross-Origin-Resource-Policy header is an opt-in header designed to counter side
   * Other Info: ``
 
 
-Instances: 3
+Instances: 4
 
 ### Solution
 
@@ -406,8 +413,8 @@ Permissions Policy Header is an added layer of security that helps to restrict f
   * Attack: ``
   * Evidence: ``
   * Other Info: ``
-* URL: http://host.docker.internal:5173/assets/index-Ye5GzlZ8.js
-  * Node Name: `http://host.docker.internal:5173/assets/index-Ye5GzlZ8.js`
+* URL: http://host.docker.internal:5173/assets/index-emzvTsYa.js
+  * Node Name: `http://host.docker.internal:5173/assets/index-emzvTsYa.js`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -542,21 +549,21 @@ The application appears to be a modern web application. If you need to explore i
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
-  * Evidence: `<script type="module" crossorigin src="/assets/index-Ye5GzlZ8.js"></script>`
+  * Evidence: `<script type="module" crossorigin src="/assets/index-emzvTsYa.js"></script>`
   * Other Info: `No links have been found while there are scripts, which is an indication that this is a modern web application.`
 * URL: http://host.docker.internal:5173/robots.txt
   * Node Name: `http://host.docker.internal:5173/robots.txt`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
-  * Evidence: `<script type="module" crossorigin src="/assets/index-Ye5GzlZ8.js"></script>`
+  * Evidence: `<script type="module" crossorigin src="/assets/index-emzvTsYa.js"></script>`
   * Other Info: `No links have been found while there are scripts, which is an indication that this is a modern web application.`
 * URL: http://host.docker.internal:5173/sitemap.xml
   * Node Name: `http://host.docker.internal:5173/sitemap.xml`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
-  * Evidence: `<script type="module" crossorigin src="/assets/index-Ye5GzlZ8.js"></script>`
+  * Evidence: `<script type="module" crossorigin src="/assets/index-emzvTsYa.js"></script>`
   * Other Info: `No links have been found while there are scripts, which is an indication that this is a modern web application.`
 
 
@@ -583,13 +590,6 @@ This is an informational alert and so no changes are required.
 
 The response contents are storable by caching components such as proxy servers, and may be retrieved directly from the cache, rather than from the origin server by the caching servers, in response to similar requests from other users. If the response data is sensitive, personal or user-specific, this may result in sensitive information being leaked. In some cases, this may even result in a user gaining complete control of the session of another user, depending on the configuration of the caching components in use in their environment. This is primarily an issue where "shared" caching servers such as "proxy" caches are configured on the local network. This configuration is typically found in corporate or educational environments, for instance.
 
-* URL: http://host.docker.internal:5173
-  * Node Name: `http://host.docker.internal:5173`
-  * Method: `GET`
-  * Parameter: ``
-  * Attack: ``
-  * Evidence: ``
-  * Other Info: `In the absence of an explicitly specified caching lifetime directive in the response, a liberal lifetime heuristic of 1 year was assumed. This is permitted by rfc7234.`
 * URL: http://host.docker.internal:5173/assets/index-4Nz0rzDB.css
   * Node Name: `http://host.docker.internal:5173/assets/index-4Nz0rzDB.css`
   * Method: `GET`

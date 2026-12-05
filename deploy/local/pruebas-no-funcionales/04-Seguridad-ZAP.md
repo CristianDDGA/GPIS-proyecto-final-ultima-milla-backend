@@ -8,6 +8,7 @@
   - API REST: `http://localhost:3000` (escaneada vía `http://host.docker.internal:3000`, 33 URLs: rutas anónimas y autenticadas con JWT + pruebas de validación de parámetros).
   - Aplicación Web (React + Vite servida por nginx): `http://localhost:5173` (escaneada vía `http://host.docker.internal:5173`, 7 URLs).
 - **Restricción cumplida:** Ningún escaneo se ejecutó contra Render, Supabase ni dominios de terceros.
+- **Re-ejecución de verificación:** 04-12-2026 en la PC del Estudiante B (Docker Desktop 29.9.3, rama `branch/trabajo-recuperación`). Mismos 13 tipos de alerta y mismos niveles de riesgo que la corrida original (0 Alto); solo variaron conteos de ocurrencias informativas/bajas en la Web (`CORP` 3→4, `10049` 4→3). Los reportes de `seguridad/resultados/` corresponden a esta re-ejecución.
 
 ---
 
@@ -84,7 +85,7 @@ Se analizan **7 hallazgos reales** (superando el mínimo de 5 exigido por la rú
 - **Categoría OWASP Top 10:2021:** **A05:2021 – Security Misconfiguration**
 - **Evidencia:**
   - En API (`zap-api-report.html`): 5 ocurrencias de `Cross-Origin-Resource-Policy Header Missing` (`/health`, `/zones`, `/orders`, `/store/orders`, `/store/products`).
-  - En Web (`zap-web-report.html`): 3 ocurrencias por cada cabecera (`COEP`, `COOP`, `CORP`).
+  - En Web (`zap-web-report.html`): 3 ocurrencias de `COEP`, 3 de `COOP` y 4 de `CORP`.
 - **Análisis propio:** Sin estas cabeceras de aislamiento de origen cruzado el navegador no activa completamente las defensas contra fugas entre procesos (*Spectre* / ataques laterales de lectura de memoria). En la API las rutas de imágenes (`/store/images/:key`) ya establecen `Cross-Origin-Resource-Policy: cross-origin`, pero el resto de endpoints JSON y la web no lo declaran.
 - **Mejora propuesta (P-09):** Configurar `Cross-Origin-Opener-Policy: same-origin-allow-popups` (compatible con el popup de Google OAuth) y `Cross-Origin-Resource-Policy: same-site` en el proxy/API.
 
@@ -100,7 +101,7 @@ Se analizan **7 hallazgos reales** (superando el mínimo de 5 exigido por la rú
 - **Plugin ZAP / CWE / WASC:** `10049` · `CWE-524` · `WASC-13`
 - **Riesgo / Confianza ZAP:** **Informativo** (Confianza Media)
 - **Categoría OWASP Top 10:2021:** **A05:2021 – Security Misconfiguration** (control de caché en clientes compartidos)
-- **Evidencia:** 4 ocurrencias en Web (`zap-web-report.html`) y 3 en API (`zap-api-report.html`).
+- **Evidencia:** 3 ocurrencias en Web (`zap-web-report.html`) y 3 en API (`zap-api-report.html`).
 - **Análisis propio:** En la web, los activos estáticos con hash de Vite (`/assets/index-*.js`, `*.css`) **deben** ser cacheables, por lo que no constituyen vulnerabilidad; sin embargo, `index.html` conviene servirse con `Cache-Control: no-cache` para evitar versiones obsoletas. En la API, las respuestas autenticadas con datos de clientes/pedidos ya evitan almacenamiento inseguro (por eso ZAP reporta `Non-Storable Content`), comportamiento correcto para datos sensibles.
 - **Mejora propuesta:** Mantener `Cache-Control: no-store` en endpoints autenticados de la API y `Cache-Control: no-cache` en `index.html` de `nginx.conf`.
 

@@ -71,8 +71,8 @@ Cross-Origin-Resource-Policy header is an opt-in header designed to counter side
   * Attack: ``
   * Evidence: ``
   * Other Info: ``
-* URL: http://host.docker.internal:3000/store/orders
-  * Node Name: `http://host.docker.internal:3000/store/orders`
+* URL: http://host.docker.internal:3000/store/categories
+  * Node Name: `http://host.docker.internal:3000/store/categories`
   * Method: `GET`
   * Parameter: `Cross-Origin-Resource-Policy`
   * Attack: ``
@@ -162,8 +162,8 @@ This is an informational alert rather than a vulnerability and so there is nothi
 
 The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.
 
-* URL: http://host.docker.internal:3000/couriers/3f2b8c1e-9d4a-4e7b-8a61-5c0d2f7e9b11/route
-  * Node Name: `http://host.docker.internal:3000/couriers/3f2b8c1e-9d4a-4e7b-8a61-5c0d2f7e9b11/route`
+* URL: http://host.docker.internal:3000/orders
+  * Node Name: `http://host.docker.internal:3000/orders`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``
@@ -176,8 +176,8 @@ The response contents are not storable by caching components such as proxy serve
   * Attack: ``
   * Evidence: `no-store`
   * Other Info: ``
-* URL: http://host.docker.internal:3000/store/products
-  * Node Name: `http://host.docker.internal:3000/store/products`
+* URL: http://host.docker.internal:3000/store/delivery-slots
+  * Node Name: `http://host.docker.internal:3000/store/delivery-slots`
   * Method: `GET`
   * Parameter: ``
   * Attack: ``

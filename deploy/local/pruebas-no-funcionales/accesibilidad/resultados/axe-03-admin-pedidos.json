@@ -7,13 +7,13 @@
     "name": "axe"
   },
   "testEnvironment": {
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
     "windowWidth": 1366,
     "windowHeight": 768,
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-04T21:18:04.866Z",
+  "timestamp": "2026-12-05T00:26:26.461Z",
   "url": "http://localhost:5173/?tab=orders",
   "toolOptions": {
     "runOnly": {
@@ -1453,7 +1453,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"order-zone-select\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\" disabled=\"\">Selecciona una zona...</option><option value=\"e5f09b4d-f808-4130-aacd-3a3d49908061\">Quito Norte - Inaquito</option></select>",
+          "html": "<select id=\"order-zone-select\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\" disabled=\"\">Selecciona una zona...</option><option value=\"b4eb9f42-9617-49da-8586-b3b1b4e397a9\">Quito Norte - Inaquito</option></select>",
           "target": [
             "#order-zone-select"
           ]
@@ -2093,7 +2093,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"filter-zone\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\">Todas las zonas</option><option value=\"e5f09b4d-f808-4130-aacd-3a3d49908061\">Quito Norte - Inaquito</option></select>",
+          "html": "<select id=\"filter-zone\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\">Todas las zonas</option><option value=\"b4eb9f42-9617-49da-8586-b3b1b4e397a9\">Quito Norte - Inaquito</option></select>",
           "target": [
             "#filter-zone"
           ]
@@ -2497,7 +2497,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<select id=\"order-zone-select\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\" disabled=\"\">Selecciona una zona...</option><option value=\"e5f09b4d-f808-4130-aacd-3a3d49908061\">Quito Norte - Inaquito</option></select>",
+          "html": "<select id=\"order-zone-select\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\" disabled=\"\">Selecciona una zona...</option><option value=\"b4eb9f42-9617-49da-8586-b3b1b4e397a9\">Quito Norte - Inaquito</option></select>",
           "target": [
             "#order-zone-select"
           ]
@@ -2785,7 +2785,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<select id=\"filter-zone\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\">Todas las zonas</option><option value=\"e5f09b4d-f808-4130-aacd-3a3d49908061\">Quito Norte - Inaquito</option></select>",
+          "html": "<select id=\"filter-zone\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\">Todas las zonas</option><option value=\"b4eb9f42-9617-49da-8586-b3b1b4e397a9\">Quito Norte - Inaquito</option></select>",
           "target": [
             "#filter-zone"
           ]
@@ -4241,7 +4241,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"order-zone-select\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\" disabled=\"\">Selecciona una zona...</option><option value=\"e5f09b4d-f808-4130-aacd-3a3d49908061\">Quito Norte - Inaquito</option></select>",
+          "html": "<select id=\"order-zone-select\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\" disabled=\"\">Selecciona una zona...</option><option value=\"b4eb9f42-9617-49da-8586-b3b1b4e397a9\">Quito Norte - Inaquito</option></select>",
           "target": [
             "#order-zone-select"
           ]
@@ -4529,7 +4529,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"filter-zone\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\">Todas las zonas</option><option value=\"e5f09b4d-f808-4130-aacd-3a3d49908061\">Quito Norte - Inaquito</option></select>",
+          "html": "<select id=\"filter-zone\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\">Todas las zonas</option><option value=\"b4eb9f42-9617-49da-8586-b3b1b4e397a9\">Quito Norte - Inaquito</option></select>",
           "target": [
             "#filter-zone"
           ]
@@ -6061,7 +6061,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<select id=\"order-zone-select\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\" disabled=\"\">Selecciona una zona...</option><option value=\"e5f09b4d-f808-4130-aacd-3a3d49908061\">Quito Norte - Inaquito</option></select>",
+          "html": "<select id=\"order-zone-select\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\" disabled=\"\">Selecciona una zona...</option><option value=\"b4eb9f42-9617-49da-8586-b3b1b4e397a9\">Quito Norte - Inaquito</option></select>",
           "target": [
             "#order-zone-select"
           ]
@@ -6573,7 +6573,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<select id=\"filter-zone\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\">Todas las zonas</option><option value=\"e5f09b4d-f808-4130-aacd-3a3d49908061\">Quito Norte - Inaquito</option></select>",
+          "html": "<select id=\"filter-zone\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\">Todas las zonas</option><option value=\"b4eb9f42-9617-49da-8586-b3b1b4e397a9\">Quito Norte - Inaquito</option></select>",
           "target": [
             "#filter-zone"
           ]
@@ -6961,7 +6961,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"order-zone-select\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\" disabled=\"\">Selecciona una zona...</option><option value=\"e5f09b4d-f808-4130-aacd-3a3d49908061\">Quito Norte - Inaquito</option></select>",
+          "html": "<select id=\"order-zone-select\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\" disabled=\"\">Selecciona una zona...</option><option value=\"b4eb9f42-9617-49da-8586-b3b1b4e397a9\">Quito Norte - Inaquito</option></select>",
           "target": [
             "#order-zone-select"
           ]
@@ -7249,7 +7249,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"filter-zone\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\">Todas las zonas</option><option value=\"e5f09b4d-f808-4130-aacd-3a3d49908061\">Quito Norte - Inaquito</option></select>",
+          "html": "<select id=\"filter-zone\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\">Todas las zonas</option><option value=\"b4eb9f42-9617-49da-8586-b3b1b4e397a9\">Quito Norte - Inaquito</option></select>",
           "target": [
             "#filter-zone"
           ]
@@ -8498,7 +8498,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"order-zone-select\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\" disabled=\"\">Selecciona una zona...</option><option value=\"e5f09b4d-f808-4130-aacd-3a3d49908061\">Quito Norte - Inaquito</option></select>",
+          "html": "<select id=\"order-zone-select\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\" disabled=\"\">Selecciona una zona...</option><option value=\"b4eb9f42-9617-49da-8586-b3b1b4e397a9\">Quito Norte - Inaquito</option></select>",
           "target": [
             "#order-zone-select"
           ]
@@ -9023,7 +9023,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"filter-zone\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\">Todas las zonas</option><option value=\"e5f09b4d-f808-4130-aacd-3a3d49908061\">Quito Norte - Inaquito</option></select>",
+          "html": "<select id=\"filter-zone\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\">Todas las zonas</option><option value=\"b4eb9f42-9617-49da-8586-b3b1b4e397a9\">Quito Norte - Inaquito</option></select>",
           "target": [
             "#filter-zone"
           ]
@@ -9252,7 +9252,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"order-zone-select\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\" disabled=\"\">Selecciona una zona...</option><option value=\"e5f09b4d-f808-4130-aacd-3a3d49908061\">Quito Norte - Inaquito</option></select>",
+          "html": "<select id=\"order-zone-select\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\" disabled=\"\">Selecciona una zona...</option><option value=\"b4eb9f42-9617-49da-8586-b3b1b4e397a9\">Quito Norte - Inaquito</option></select>",
           "target": [
             "#order-zone-select"
           ]
@@ -9360,7 +9360,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<select id=\"filter-zone\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\">Todas las zonas</option><option value=\"e5f09b4d-f808-4130-aacd-3a3d49908061\">Quito Norte - Inaquito</option></select>",
+          "html": "<select id=\"filter-zone\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\">Todas las zonas</option><option value=\"b4eb9f42-9617-49da-8586-b3b1b4e397a9\">Quito Norte - Inaquito</option></select>",
           "target": [
             "#filter-zone"
           ]
@@ -9405,7 +9405,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"order-zone-select\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\" disabled=\"\">Selecciona una zona...</option><option value=\"e5f09b4d-f808-4130-aacd-3a3d49908061\">Quito Norte - Inaquito</option></select>",
+          "html": "<select id=\"order-zone-select\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\" disabled=\"\">Selecciona una zona...</option><option value=\"b4eb9f42-9617-49da-8586-b3b1b4e397a9\">Quito Norte - Inaquito</option></select>",
           "target": [
             "#order-zone-select"
           ]
@@ -9555,7 +9555,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"filter-zone\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\">Todas las zonas</option><option value=\"e5f09b4d-f808-4130-aacd-3a3d49908061\">Quito Norte - Inaquito</option></select>",
+          "html": "<select id=\"filter-zone\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\">Todas las zonas</option><option value=\"b4eb9f42-9617-49da-8586-b3b1b4e397a9\">Quito Norte - Inaquito</option></select>",
           "target": [
             "#filter-zone"
           ]
@@ -10280,7 +10280,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"e5f09b4d-f808-4130-aacd-3a3d49908061\">Quito Norte - Inaquito</option>",
+          "html": "<option value=\"b4eb9f42-9617-49da-8586-b3b1b4e397a9\">Quito Norte - Inaquito</option>",
           "target": [
             "#order-zone-select > option:nth-child(2)"
           ]
@@ -10568,7 +10568,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<option value=\"e5f09b4d-f808-4130-aacd-3a3d49908061\">Quito Norte - Inaquito</option>",
+          "html": "<option value=\"b4eb9f42-9617-49da-8586-b3b1b4e397a9\">Quito Norte - Inaquito</option>",
           "target": [
             "#filter-zone > option:nth-child(2)"
           ]
@@ -10662,7 +10662,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"order-zone-select\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\" disabled=\"\">Selecciona una zona...</option><option value=\"e5f09b4d-f808-4130-aacd-3a3d49908061\">Quito Norte - Inaquito</option></select>",
+          "html": "<select id=\"order-zone-select\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\" disabled=\"\">Selecciona una zona...</option><option value=\"b4eb9f42-9617-49da-8586-b3b1b4e397a9\">Quito Norte - Inaquito</option></select>",
           "target": [
             "#order-zone-select"
           ]
@@ -10697,7 +10697,7 @@
             }
           ],
           "impact": null,
-          "html": "<select id=\"filter-zone\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\">Todas las zonas</option><option value=\"e5f09b4d-f808-4130-aacd-3a3d49908061\">Quito Norte - Inaquito</option></select>",
+          "html": "<select id=\"filter-zone\" aria-invalid=\"false\" class=\"ui-select-control\"><option value=\"\">Todas las zonas</option><option value=\"b4eb9f42-9617-49da-8586-b3b1b4e397a9\">Quito Norte - Inaquito</option></select>",
           "target": [
             "#filter-zone"
           ]

@@ -7,13 +7,13 @@
     "name": "axe"
   },
   "testEnvironment": {
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
     "windowWidth": 1366,
     "windowHeight": 768,
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-04T21:18:01.989Z",
+  "timestamp": "2026-12-05T00:26:23.407Z",
   "url": "http://localhost:5173/?tab=zones",
   "toolOptions": {
     "runOnly": {
@@ -3132,7 +3132,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<span class=\"nimbus-drop\" aria-hidden=\"true\" style=\"width: 87.1562px; height: 40px; transform: translate3d(285.578px, 7px, 0px) scaleY(1);\"></span>",
+          "html": "<span class=\"nimbus-drop\" aria-hidden=\"true\" style=\"width: 88.625px; height: 40px; transform: translate3d(266.984px, 7px, 0px) scaleY(1);\"></span>",
           "target": [
             ".nimbus-drop"
           ]
@@ -8549,7 +8549,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<code class=\"short-id__code\"><span class=\"short-id__prefix\">#ZON-</span>E5F0</code>",
+          "html": "<code class=\"short-id__code\"><span class=\"short-id__prefix\">#ZON-</span>B4EB</code>",
           "target": [
             "code"
           ]
@@ -8674,7 +8674,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<td class=\"zones-table__date\">4 dic 2026, 16:00</td>",
+          "html": "<td class=\"zones-table__date\">4 dic 2026, 19:16</td>",
           "target": [
             ".zones-table__date"
           ]

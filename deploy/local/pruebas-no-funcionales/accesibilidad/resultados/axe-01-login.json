@@ -7,13 +7,13 @@
     "name": "axe"
   },
   "testEnvironment": {
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
     "windowWidth": 1366,
     "windowHeight": 768,
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-04T21:17:56.501Z",
+  "timestamp": "2026-12-05T00:26:19.587Z",
   "url": "http://localhost:5173/",
   "toolOptions": {
     "runOnly": {
@@ -65,6 +65,26 @@
       "description": "Ensure aria-braillelabel and aria-brailleroledescription have a non-braille equivalent",
       "help": "aria-braille attributes must have a non-braille equivalent",
       "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-braille-equivalent?application=playwright",
+      "nodes": []
+    },
+    {
+      "id": "aria-command-name",
+      "impact": null,
+      "tags": [
+        "cat.aria",
+        "wcag2a",
+        "wcag412",
+        "TTv5",
+        "TT6.a",
+        "EN-301-549",
+        "EN-9.4.1.2",
+        "ACT",
+        "RGAAv4",
+        "RGAA-11.9.1"
+      ],
+      "description": "Ensure every ARIA button, link and menuitem has an accessible name",
+      "help": "ARIA commands must have an accessible name",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-command-name?application=playwright",
       "nodes": []
     },
     {
@@ -177,6 +197,22 @@
       "nodes": []
     },
     {
+      "id": "avoid-inline-spacing",
+      "impact": null,
+      "tags": [
+        "cat.structure",
+        "wcag21aa",
+        "wcag1412",
+        "EN-301-549",
+        "EN-9.1.4.12",
+        "ACT"
+      ],
+      "description": "Ensure that text spacing set through style attributes can be adjusted with custom stylesheets",
+      "help": "Inline text spacing must be adjustable with custom stylesheets",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/avoid-inline-spacing?application=playwright",
+      "nodes": []
+    },
+    {
       "id": "blink",
       "impact": null,
       "tags": [
@@ -248,6 +284,46 @@
       "description": "Ensure <frame> and <iframe> elements with focusable content do not have tabindex=-1",
       "help": "Frames with focusable content must not have tabindex=-1",
       "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/frame-focusable-content?application=playwright",
+      "nodes": []
+    },
+    {
+      "id": "frame-title-unique",
+      "impact": null,
+      "tags": [
+        "cat.text-alternatives",
+        "wcag2a",
+        "wcag412",
+        "TTv5",
+        "TT12.d",
+        "EN-301-549",
+        "EN-9.4.1.2",
+        "RGAAv4",
+        "RGAA-2.2.1"
+      ],
+      "description": "Ensure <iframe> and <frame> elements contain a unique title attribute",
+      "help": "Frames must have a unique title attribute",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/frame-title-unique?application=playwright",
+      "nodes": []
+    },
+    {
+      "id": "frame-title",
+      "impact": null,
+      "tags": [
+        "cat.text-alternatives",
+        "wcag2a",
+        "wcag412",
+        "section508",
+        "section508.22.i",
+        "TTv5",
+        "TT12.d",
+        "EN-301-549",
+        "EN-9.4.1.2",
+        "RGAAv4",
+        "RGAA-2.1.1"
+      ],
+      "description": "Ensure <iframe> and <frame> elements have an accessible name",
+      "help": "Frames must have an accessible name",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/frame-title?application=playwright",
       "nodes": []
     },
     {
@@ -1192,132 +1268,6 @@
           "target": [
             ".mlg-password-toggle"
           ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-allowed-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attributes are used correctly for the defined role"
-            },
-            {
-              "id": "aria-allowed-attr-elm",
-              "data": null,
-              "relatedNodes": [],
-              "message": "ARIA attributes are allowed for this element",
-              "impact": "critical"
-            },
-            {
-              "id": "aria-no-deprecated-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "No deprecated ARIA attributes are used"
-            }
-          ],
-          "none": [
-            {
-              "id": "aria-unsupported-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attribute is supported"
-            }
-          ],
-          "impact": null,
-          "html": "<div class=\"mlg-google-host\" aria-label=\"Continuar con Google\">",
-          "target": [
-            ".mlg-google-host"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-allowed-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attributes are used correctly for the defined role"
-            },
-            {
-              "id": "aria-allowed-attr-elm",
-              "data": null,
-              "relatedNodes": [],
-              "message": "ARIA attributes are allowed for this element",
-              "impact": "critical"
-            },
-            {
-              "id": "aria-no-deprecated-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "No deprecated ARIA attributes are used"
-            }
-          ],
-          "none": [
-            {
-              "id": "aria-unsupported-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attribute is supported"
-            }
-          ],
-          "impact": null,
-          "html": "<div tabindex=\"0\" role=\"button\" aria-labelledby=\"button-label\" class=\"nsm7Bb-HzV7m-LgbsSe  TzA9Ye-LgbsSe hJDwNd-SxQuSe i5vt6e-Ia7Qfc uaxL4e-RbRzK\" style=\"width:370px; max-width:400px; min-width:min-content;\">",
-          "target": [
-            ".nsm7Bb-HzV7m-LgbsSe"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "aria-command-name",
-      "impact": null,
-      "tags": [
-        "cat.aria",
-        "wcag2a",
-        "wcag412",
-        "TTv5",
-        "TT6.a",
-        "EN-301-549",
-        "EN-9.4.1.2",
-        "ACT",
-        "RGAAv4",
-        "RGAA-11.9.1"
-      ],
-      "description": "Ensure every ARIA button, link and menuitem has an accessible name",
-      "help": "ARIA commands must have an accessible name",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-command-name?application=playwright",
-      "nodes": [
-        {
-          "any": [
-            {
-              "id": "has-visible-text",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has text that is visible to screen readers"
-            },
-            {
-              "id": "aria-labelledby",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "aria-labelledby attribute exists and references elements that are visible to screen readers"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<div tabindex=\"0\" role=\"button\" aria-labelledby=\"button-label\" class=\"nsm7Bb-HzV7m-LgbsSe  TzA9Ye-LgbsSe hJDwNd-SxQuSe i5vt6e-Ia7Qfc uaxL4e-RbRzK\" style=\"width:370px; max-width:400px; min-width:min-content;\">",
-          "target": [
-            ".nsm7Bb-HzV7m-LgbsSe"
-          ]
         }
       ]
     },
@@ -1570,42 +1520,6 @@
           "target": [
             ".mlg-password-toggle"
           ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-conditional-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "ARIA attribute is allowed"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<div class=\"mlg-google-host\" aria-label=\"Continuar con Google\">",
-          "target": [
-            ".mlg-google-host"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-conditional-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "ARIA attribute is allowed"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<div tabindex=\"0\" role=\"button\" aria-labelledby=\"button-label\" class=\"nsm7Bb-HzV7m-LgbsSe  TzA9Ye-LgbsSe hJDwNd-SxQuSe i5vt6e-Ia7Qfc uaxL4e-RbRzK\" style=\"width:370px; max-width:400px; min-width:min-content;\">",
-          "target": [
-            ".nsm7Bb-HzV7m-LgbsSe"
-          ]
         }
       ]
     },
@@ -1713,24 +1627,6 @@
           "html": "<form id=\"auth-panel-login\" role=\"tabpanel\" aria-labelledby=\"auth-tab-login\" class=\"mlg-form\" novalidate=\"\">",
           "target": [
             "#auth-panel-login"
-          ]
-        },
-        {
-          "any": [],
-          "all": [],
-          "none": [
-            {
-              "id": "deprecatedrole",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "minor",
-              "message": "ARIA role is not deprecated"
-            }
-          ],
-          "impact": null,
-          "html": "<div tabindex=\"0\" role=\"button\" aria-labelledby=\"button-label\" class=\"nsm7Bb-HzV7m-LgbsSe  TzA9Ye-LgbsSe hJDwNd-SxQuSe i5vt6e-Ia7Qfc uaxL4e-RbRzK\" style=\"width:370px; max-width:400px; min-width:min-content;\">",
-          "target": [
-            ".nsm7Bb-HzV7m-LgbsSe"
           ]
         }
       ]
@@ -1981,6 +1877,38 @@
           "html": "<div class=\"mlg-divider\" aria-hidden=\"true\"><span class=\"mlg-divider__line\"></span><span>o continúa con</span><span class=\"mlg-divider__line\"></span></div>",
           "target": [
             ".mlg-divider"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg viewBox=\"0 0 24 24\" class=\"mlg-google-btn__icon\" aria-hidden=\"true\" focusable=\"false\">",
+          "target": [
+            ".mlg-google-btn__icon"
           ]
         },
         {
@@ -2294,24 +2222,6 @@
           "target": [
             ".mlg-password-toggle"
           ]
-        },
-        {
-          "any": [],
-          "all": [],
-          "none": [
-            {
-              "id": "aria-prohibited-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "ARIA attribute is allowed"
-            }
-          ],
-          "impact": null,
-          "html": "<div tabindex=\"0\" role=\"button\" aria-labelledby=\"button-label\" class=\"nsm7Bb-HzV7m-LgbsSe  TzA9Ye-LgbsSe hJDwNd-SxQuSe i5vt6e-Ia7Qfc uaxL4e-RbRzK\" style=\"width:370px; max-width:400px; min-width:min-content;\">",
-          "target": [
-            ".nsm7Bb-HzV7m-LgbsSe"
-          ]
         }
       ]
     },
@@ -2419,24 +2329,6 @@
           "html": "<form id=\"auth-panel-login\" role=\"tabpanel\" aria-labelledby=\"auth-tab-login\" class=\"mlg-form\" novalidate=\"\">",
           "target": [
             "#auth-panel-login"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "aria-required-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "All required ARIA attributes are present"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<div tabindex=\"0\" role=\"button\" aria-labelledby=\"button-label\" class=\"nsm7Bb-HzV7m-LgbsSe  TzA9Ye-LgbsSe hJDwNd-SxQuSe i5vt6e-Ia7Qfc uaxL4e-RbRzK\" style=\"width:370px; max-width:400px; min-width:min-content;\">",
-          "target": [
-            ".nsm7Bb-HzV7m-LgbsSe"
           ]
         }
       ]
@@ -2705,38 +2597,6 @@
           "html": "<form id=\"auth-panel-login\" role=\"tabpanel\" aria-labelledby=\"auth-tab-login\" class=\"mlg-form\" novalidate=\"\">",
           "target": [
             "#auth-panel-login"
-          ]
-        },
-        {
-          "any": [],
-          "all": [],
-          "none": [
-            {
-              "id": "invalidrole",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA role is valid"
-            },
-            {
-              "id": "abstractrole",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "Abstract roles are not used"
-            },
-            {
-              "id": "unsupportedrole",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA role is supported"
-            }
-          ],
-          "impact": null,
-          "html": "<div tabindex=\"0\" role=\"button\" aria-labelledby=\"button-label\" class=\"nsm7Bb-HzV7m-LgbsSe  TzA9Ye-LgbsSe hJDwNd-SxQuSe i5vt6e-Ia7Qfc uaxL4e-RbRzK\" style=\"width:370px; max-width:400px; min-width:min-content;\">",
-          "target": [
-            ".nsm7Bb-HzV7m-LgbsSe"
           ]
         }
       ]
@@ -3172,70 +3032,6 @@
           "target": [
             ".mlg-password-toggle"
           ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-valid-attr-value",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attribute values are valid"
-            },
-            {
-              "id": "aria-errormessage",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
-            },
-            {
-              "id": "aria-level",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "aria-level values are valid"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<div class=\"mlg-google-host\" aria-label=\"Continuar con Google\">",
-          "target": [
-            ".mlg-google-host"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-valid-attr-value",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attribute values are valid"
-            },
-            {
-              "id": "aria-errormessage",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
-            },
-            {
-              "id": "aria-level",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "aria-level values are valid"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<div tabindex=\"0\" role=\"button\" aria-labelledby=\"button-label\" class=\"nsm7Bb-HzV7m-LgbsSe  TzA9Ye-LgbsSe hJDwNd-SxQuSe i5vt6e-Ia7Qfc uaxL4e-RbRzK\" style=\"width:370px; max-width:400px; min-width:min-content;\">",
-          "target": [
-            ".nsm7Bb-HzV7m-LgbsSe"
-          ]
         }
       ]
     },
@@ -3488,42 +3284,6 @@
           "target": [
             ".mlg-password-toggle"
           ]
-        },
-        {
-          "any": [
-            {
-              "id": "aria-valid-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attribute name is valid"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<div class=\"mlg-google-host\" aria-label=\"Continuar con Google\">",
-          "target": [
-            ".mlg-google-host"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "aria-valid-attr",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "ARIA attribute name is valid"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<div tabindex=\"0\" role=\"button\" aria-labelledby=\"button-label\" class=\"nsm7Bb-HzV7m-LgbsSe  TzA9Ye-LgbsSe hJDwNd-SxQuSe i5vt6e-Ia7Qfc uaxL4e-RbRzK\" style=\"width:370px; max-width:400px; min-width:min-content;\">",
-          "target": [
-            ".nsm7Bb-HzV7m-LgbsSe"
-          ]
         }
       ]
     },
@@ -3578,87 +3338,6 @@
           "html": "<input id=\"auth-login-password\" autocomplete=\"current-password\" placeholder=\"Mínimo 8 caracteres\" minlength=\"8\" maxlength=\"128\" aria-invalid=\"false\" class=\"mlg-input mlg-input--password\" type=\"password\" value=\"\" name=\"password\">",
           "target": [
             "#auth-login-password"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "avoid-inline-spacing",
-      "impact": null,
-      "tags": [
-        "cat.structure",
-        "wcag21aa",
-        "wcag1412",
-        "EN-301-549",
-        "EN-9.1.4.12",
-        "ACT"
-      ],
-      "description": "Ensure that text spacing set through style attributes can be adjusted with custom stylesheets",
-      "help": "Inline text spacing must be adjustable with custom stylesheets",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/avoid-inline-spacing?application=playwright",
-      "nodes": [
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "important-letter-spacing",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Letter-spacing in the style attribute is not set to !important, or meets the minimum"
-            },
-            {
-              "id": "important-word-spacing",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "word-spacing in the style attribute is not set to !important, or meets the minimum"
-            },
-            {
-              "id": "important-line-height",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "line-height in the style attribute is not set to !important, or meets the minimum"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<div class=\"S9gUrf-YoZ4jf\" style=\"position: relative;\">",
-          "target": [
-            ".S9gUrf-YoZ4jf"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "important-letter-spacing",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Letter-spacing in the style attribute is not set to !important, or meets the minimum"
-            },
-            {
-              "id": "important-word-spacing",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "word-spacing in the style attribute is not set to !important, or meets the minimum"
-            },
-            {
-              "id": "important-line-height",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "line-height in the style attribute is not set to !important, or meets the minimum"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<div tabindex=\"0\" role=\"button\" aria-labelledby=\"button-label\" class=\"nsm7Bb-HzV7m-LgbsSe  TzA9Ye-LgbsSe hJDwNd-SxQuSe i5vt6e-Ia7Qfc uaxL4e-RbRzK\" style=\"width:370px; max-width:400px; min-width:min-content;\">",
-          "target": [
-            ".nsm7Bb-HzV7m-LgbsSe"
           ]
         }
       ]
@@ -3812,6 +3491,24 @@
           "target": [
             ".mlg-submit-btn"
           ]
+        },
+        {
+          "any": [
+            {
+              "id": "button-has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has inner text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" class=\"mlg-google-btn\">",
+          "target": [
+            ".mlg-google-btn"
+          ]
         }
       ]
     },
@@ -3870,13 +3567,6 @@
               ],
               "impact": "serious",
               "message": "Page has a landmark region"
-            },
-            {
-              "id": "header-present",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Page has a heading"
             }
           ],
           "all": [],
@@ -4363,24 +4053,24 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#3c4043",
+                "fgColor": "#0b132b",
                 "bgColor": "#ffffff",
-                "contrastRatio": 10.46,
+                "contrastRatio": 18.38,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 10.46"
+              "message": "Element has sufficient color contrast of 18.38"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span class=\"nsm7Bb-HzV7m-LgbsSe-BPrWId\">Continuar con Google</span>",
+          "html": "<span>Continuar con Google</span>",
           "target": [
-            ".nsm7Bb-HzV7m-LgbsSe-BPrWId"
+            ".mlg-google-btn > span"
           ]
         },
         {
@@ -4636,24 +4326,6 @@
           "target": [
             "#auth-login-password"
           ]
-        },
-        {
-          "any": [
-            {
-              "id": "duplicate-id-aria",
-              "data": "button-label",
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"L6cTce\" id=\"button-label\">Continuar con Google. Se abre en una pestaña nueva</span>",
-          "target": [
-            "#button-label"
-          ]
         }
       ]
     },
@@ -4723,84 +4395,6 @@
           "html": "<input id=\"auth-login-password\" autocomplete=\"current-password\" placeholder=\"Mínimo 8 caracteres\" minlength=\"8\" maxlength=\"128\" aria-invalid=\"false\" class=\"mlg-input mlg-input--password\" type=\"password\" value=\"\" name=\"password\">",
           "target": [
             "#auth-login-password"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "frame-title-unique",
-      "impact": null,
-      "tags": [
-        "cat.text-alternatives",
-        "wcag2a",
-        "wcag412",
-        "TTv5",
-        "TT12.d",
-        "EN-301-549",
-        "EN-9.4.1.2",
-        "RGAAv4",
-        "RGAA-2.2.1"
-      ],
-      "description": "Ensure <iframe> and <frame> elements contain a unique title attribute",
-      "help": "Frames must have a unique title attribute",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/frame-title-unique?application=playwright",
-      "nodes": [
-        {
-          "any": [],
-          "all": [],
-          "none": [
-            {
-              "id": "unique-frame-title",
-              "data": "botón de acceder con google",
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element's title attribute is unique"
-            }
-          ],
-          "impact": null,
-          "html": "<iframe src=\"https://accounts.goo...\" class=\"L5Fo6c-PQbLGe\" allow=\"identity-credentials...\" id=\"gsi_74278_34629\" title=\"Botón de Acceder con...\" style=\"display: block; posi...\">",
-          "target": [
-            "#gsi_74278_34629"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "frame-title",
-      "impact": null,
-      "tags": [
-        "cat.text-alternatives",
-        "wcag2a",
-        "wcag412",
-        "section508",
-        "section508.22.i",
-        "TTv5",
-        "TT12.d",
-        "EN-301-549",
-        "EN-9.4.1.2",
-        "RGAAv4",
-        "RGAA-2.1.1"
-      ],
-      "description": "Ensure <iframe> and <frame> elements have an accessible name",
-      "help": "Frames must have an accessible name",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/frame-title?application=playwright",
-      "nodes": [
-        {
-          "any": [
-            {
-              "id": "non-empty-title",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has a title attribute"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<iframe src=\"https://accounts.goo...\" class=\"L5Fo6c-PQbLGe\" allow=\"identity-credentials...\" id=\"gsi_74278_34629\" title=\"Botón de Acceder con...\" style=\"display: block; posi...\">",
-          "target": [
-            "#gsi_74278_34629"
           ]
         }
       ]
@@ -4880,25 +4474,6 @@
           "target": [
             "html"
           ]
-        },
-        {
-          "any": [],
-          "all": [],
-          "none": [
-            {
-              "id": "valid-lang",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Value of lang attribute is included in the list of valid languages"
-            }
-          ],
-          "impact": null,
-          "html": "<html lang=\"es\">",
-          "target": [
-            "#gsi_74278_34629",
-            "html"
-          ]
         }
       ]
     },
@@ -4934,24 +4509,6 @@
           "html": "<button type=\"button\" class=\"mlg-password-toggle\" aria-pressed=\"false\" aria-label=\"Mostrar contraseña\">Mostrar</button>",
           "target": [
             ".mlg-password-toggle"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "label-content-name-mismatch",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element contains visible text as part of its accessible name"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<div tabindex=\"0\" role=\"button\" aria-labelledby=\"button-label\" class=\"nsm7Bb-HzV7m-LgbsSe  TzA9Ye-LgbsSe hJDwNd-SxQuSe i5vt6e-Ia7Qfc uaxL4e-RbRzK\" style=\"width:370px; max-width:400px; min-width:min-content;\">",
-          "target": [
-            ".nsm7Bb-HzV7m-LgbsSe"
           ]
         }
       ]
@@ -5334,9 +4891,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div tabindex=\"0\" role=\"button\" aria-labelledby=\"button-label\" class=\"nsm7Bb-HzV7m-LgbsSe  TzA9Ye-LgbsSe hJDwNd-SxQuSe i5vt6e-Ia7Qfc uaxL4e-RbRzK\" style=\"width:370px; max-width:400px; min-width:min-content;\">",
+          "html": "<button type=\"button\" class=\"mlg-google-btn\">",
           "target": [
-            ".nsm7Bb-HzV7m-LgbsSe"
+            ".mlg-google-btn"
           ]
         }
       ]
@@ -5449,32 +5006,6 @@
           "html": "<div class=\"mlg-enter mlg-delay-3 mlg-showcase-chips\" aria-label=\"Capacidades principales\"><span class=\"mlg-showcase-chip\">Rutas viales Ecuador</span><span class=\"mlg-showcase-chip\">Cobro contra entrega</span><span class=\"mlg-showcase-chip\">3 roles integrados</span></div>",
           "target": [
             ".mlg-showcase-chips"
-          ],
-          "failureSummary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
-        },
-        {
-          "any": [],
-          "all": [],
-          "none": [
-            {
-              "id": "aria-prohibited-attr",
-              "data": {
-                "role": null,
-                "nodeName": "div",
-                "messageKey": "noRoleSingular",
-                "prohibited": [
-                  "aria-label"
-                ]
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
-            }
-          ],
-          "impact": "serious",
-          "html": "<div class=\"mlg-google-host\" aria-label=\"Continuar con Google\">",
-          "target": [
-            ".mlg-google-host"
           ],
           "failureSummary": "Fix all of the following:\n  aria-label attribute is not well supported on \"div\" elements with no valid role attribute."
         }

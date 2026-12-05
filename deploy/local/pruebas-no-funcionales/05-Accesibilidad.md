@@ -4,6 +4,7 @@
 - **Plan de referencia:** `PPNF-MILLAST-001` (criterio **CA-10**)
 - **Herramientas:** Google Lighthouse (`12.6`) + `@axe-core/playwright` (`4.10`, etiquetas `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`) sobre Google Chrome headless en escritorio (`1366×768`)
 - **Fecha de ejecución:** 04-12-2026
+- **Re-ejecución de verificación (PC del Estudiante B):** 04-12-2026. En este equipo Lighthouse abortaba la pantalla de login con `NO_FCP` (puntaje 0) porque su contenido arranca en `opacity: 0` y se revela con animaciones CSS (`mlg-reveal`) que Chrome headless no llegaba a pintar. Se agregó `--force-prefers-reduced-motion` al Chrome de Lighthouse en `accesibilidad.mjs` (no cambia las reglas WCAG evaluadas; la fase axe no se modificó). Resultado: mismos puntajes y mismas auditorías fallidas que la corrida original (Login **96/100**, internas **100/100**, 0 críticas axe). Registrado como **P-12**.
 - **Objetivo:** Aplicación web local `http://localhost:5173` (Docker `deploy/local`, frontend `develop` `cf67e19`)
 
 ---

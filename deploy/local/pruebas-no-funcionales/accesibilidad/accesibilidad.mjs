@@ -78,8 +78,12 @@ try {
 }
 
 // Fase 2: Google Lighthouse (Accesibilidad en escritorio) en Chrome limpio
+// --force-prefers-reduced-motion: el login revela su contenido con animaciones CSS que arrancan en
+// opacity:0 (mlg-reveal) y en algunos equipos Chrome headless nunca registra el First Contentful
+// Paint (Lighthouse aborta con NO_FCP y puntúa 0). Con movimiento reducido el CSS desactiva esas
+// animaciones y la auditoría es reproducible. No altera las reglas de accesibilidad evaluadas.
 const chrome = await chromeLauncher.launch({
-  chromeFlags: ['--headless=new', '--no-first-run', '--no-default-browser-check'],
+  chromeFlags: ['--headless=new', '--no-first-run', '--no-default-browser-check', '--force-prefers-reduced-motion'],
 });
 
 const summary = [];

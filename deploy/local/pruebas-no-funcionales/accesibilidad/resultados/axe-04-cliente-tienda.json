@@ -7,13 +7,13 @@
     "name": "axe"
   },
   "testEnvironment": {
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
     "windowWidth": 1366,
     "windowHeight": 768,
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-04T21:18:07.667Z",
+  "timestamp": "2026-12-05T00:26:29.541Z",
   "url": "http://localhost:5173/?tab=store",
   "toolOptions": {
     "runOnly": {
@@ -4156,7 +4156,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"client-promise\">Llega hoy desde las 18:00</p>",
+          "html": "<p class=\"client-promise\">Llega mañana</p>",
           "target": [
             "article:nth-child(1) > .client-promise"
           ]
@@ -4256,7 +4256,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"client-promise\">Llega hoy desde las 18:00</p>",
+          "html": "<p class=\"client-promise\">Llega mañana</p>",
           "target": [
             "article:nth-child(2) > .client-promise"
           ]
