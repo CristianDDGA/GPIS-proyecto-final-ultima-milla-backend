@@ -124,7 +124,7 @@ document.documentElement.scrollWidth <= window.innerWidth
 | Regenerar los 3 archivos `.jmx` en vivo | `cd deploy\local\pruebas-no-funcionales\rendimiento; node generar-jmx.mjs` |
 | Ejecutar los 3 escenarios JMeter en vivo | `cd deploy\local\pruebas-no-funcionales\rendimiento; .\Ejecutar-Rendimiento.ps1 -JMeter C:\ruta\apache-jmeter-5.6.3` |
 | Ejecutar Playwright en los 4 navegadores en vivo | `cd deploy\local\pruebas-no-funcionales\compatibilidad; node compatibilidad.mjs` |
-| Contar pedidos reales en PostgreSQL | `docker exec millast_local-db-1 psql -U millast -d millast -c "SELECT count(*) FROM orders;"` |
+| Contar pedidos reales en PostgreSQL | `docker exec millast_local-db-1 psql -U logistica_admin -d logistica -c "SELECT count(*) AS total_pedidos FROM logistica.orders;"` |
 
 ---
 
